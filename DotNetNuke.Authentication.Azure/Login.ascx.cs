@@ -81,7 +81,7 @@ namespace DotNetNuke.Authentication.Azure
             if (!string.IsNullOrEmpty(Request["error"]))
             {
                 var errorMessage = Localization.GetString("LoginError", LocalResourceFile);
-                errorMessage = string.Format(errorMessage, Request["error"], Request["error_description"]);
+                errorMessage = string.Format(errorMessage, HttpUtility.HtmlEncode(Request["error"]), HttpUtility.HtmlEncode(Request["error_description"]));
                 _logger.Error(errorMessage);
                 if (string.IsNullOrEmpty(config.OnErrorUri))
                 {
@@ -89,7 +89,7 @@ namespace DotNetNuke.Authentication.Azure
                 }
                 else
                 {
-                    Response.Redirect($"{config.OnErrorUri}?error={Request["error"]}&error_description={HttpContext.Current.Server.UrlEncode(Request["error_description"])}");
+                    Response.Redirect($"{config.OnErrorUri}?error={HttpUtility.UrlEncode(Request["error"])}&error_description={HttpUtility.UrlEncode(Request["error_description"])}");
                 }
             }           
             else
